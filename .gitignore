@@ -221,3 +221,22 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# ARK generated artifacts
+/build/
+/downloads/
+/dist/
+/cache/
+
+# Large binary assets
+*.gguf
+*.zim
+*.iso
+*.img
+*.img.gz
+*.squashfs
+
+# Temporary files
+*.tmp
+*.part
+*.log
