@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>ARK | Offline search</title>
+<style>
+:root{color-scheme:light;--ink:#172721;--muted:#41574c;--green:#17543e;--line:#c3d1c8;--paper:#f5f8f4;--white:#fff;--warn:#654100;--warnbg:#fff1cf}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.6 system-ui,sans-serif}
+main{width:min(100% - 2rem,48rem);margin:auto;padding:1.75rem 0 3rem}
+header{display:flex;align-items:center;justify-content:space-between;gap:1rem}header strong{color:var(--green);font-size:1.4rem;letter-spacing:.12em}
+h1{font-size:clamp(2rem,6vw,3rem);line-height:1.12;margin:1.6rem 0 .4rem}p{margin:.5rem 0 1rem}
+button,input,select{font:inherit}select,input{color:var(--ink);background:var(--white);border:1px solid #799286;border-radius:.45rem;padding:.58rem .7rem;min-height:44px}
+select{max-width:100%}input{width:100%;font-size:1.15rem}a{color:var(--green);text-underline-offset:.18em}
+label{font-weight:650}label[for=q]{display:block;margin-bottom:.3rem}
+.muted{color:var(--muted)}.warning{background:var(--warnbg);color:var(--warn);padding:.6rem .8rem;border-radius:.4rem;font-size:.95rem}
+#quick{display:flex;flex-wrap:wrap;gap:.45rem;margin:.75rem 0 1.15rem}button{background:var(--white);color:var(--green);border:1px solid var(--line);border-radius:.5rem;padding:.4rem .7rem;min-height:44px;cursor:pointer}
+button:hover,summary:hover{background:#e8f3ec}#status{margin-top:1.25rem;font-weight:650}
+details{border:1px solid var(--line);border-radius:.6rem;background:var(--white);margin:.55rem 0}
+summary{cursor:pointer;padding:.7rem .85rem;font-weight:650;min-height:48px;overflow-wrap:anywhere}
+.badge{font-size:.76rem;display:inline-block;margin-left:.55rem;padding:.05rem .45rem;border-radius:.35rem;background:var(--warnbg);color:var(--warn)}
+.card{padding:0 .9rem .9rem;border-top:1px solid var(--line)}.body{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65}
+footer{margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--line)}:focus-visible{outline:3px solid #176a48;outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+<header><strong>ARK</strong><div><label for="language">Language / Limbă</label> <select id="language"><option value="en">English</option><option value="ro">Română</option></select></div></header>
+<h1 id="heading">Find help offline</h1>
+<p id="intro" class="muted">Type what you need, then open a result to read it.</p>
+<noscript><p>Search needs browser JavaScript. You can still read the <a href="START_HERE.txt">English plain-text index</a> or <a href="START_HERE_RO.txt">indexul în română</a>.</p></noscript>
+<section id="search-ui" hidden aria-labelledby="heading">
+<label id="label" for="q">What do you need?</label>
+<input id="q" type="search" maxlength="160" autocomplete="off" placeholder="e.g. pantry" aria-describedby="hint">
+<p id="hint" class="muted">Search works without internet or AI.</p>
+<div id="quick" aria-label="Common needs"></div>
+<p id="warning" class="warning">Technology preview: sample planning cards only. Emergency guidance is not included.</p>
+<p id="status" role="status" aria-live="polite"></p>
+<div id="results"></div>
+</section>
+<footer><a id="plain" href="START_HERE.txt">Open the plain-text index</a></footer>
+</main>
+<script id="ark-data" type="application/json">[{"path":"knowledge/P1_sustainable_survival/food/en/pantry-and-meal-planning.txt","title":"Plan meals from a small pantry","lang":"en","priority":"P1","review":"UNREVIEWED","body":"Plan meals from a small pantry\n\nDRAFT FOR REVIEW - not approved for release.\n\nMake a short inventory: ready-to-eat foods, foods that need cooking and foods that need refrigeration. Start with safe items you can eat without extra water, power or cooking. Keep a manual can opener and choose foods your household can actually eat, including allergy and dietary needs.\n\nOn paper, plan one day with a staple, a protein source and fruit or vegetables if available. Rotate older stock forward and replace it as you use it; don't keep suspect food just to stretch supplies.\n\nSource: Ready.gov; ARK planning example\nhttps://www.ready.gov/kit\n"},{"path":"knowledge/P1_sustainable_survival/food/ro/pantry-and-meal-planning.txt","title":"Planifică mesele dintr-o cămară mică","lang":"ro","priority":"P1","review":"UNREVIEWED","body":"Planifică mesele dintr-o cămară mică\n\nCIORNA PENTRU REVIZUIRE - neaprobata pentru distributie.\n\nFă un inventar scurt: mâncare gata de consum, produse care trebuie gătite și produse care trebuie ținute la rece. Începe cu alimente sigure pe care le poți mânca fără apă suplimentară, curent sau gătire. Păstrează un desfăcător manual și alege alimente potrivite pentru toți, ținând cont de alergii și de regimuri.\n\nPe hârtie, planifică o zi cu un aliment de bază, o sursă de proteine și, dacă ai, fructe sau legume. Pune stocul mai vechi în față și înlocuiește-l pe măsură ce îl consumi; nu păstra alimente suspecte doar pentru a economisi.\n\nSursa: Ready.gov; ARK planning example\nhttps://www.ready.gov/kit\n"},{"path":"knowledge/P1_sustainable_survival/gardening/en/seed-starting.txt","title":"Start a few vegetable seeds","lang":"en","priority":"P1","review":"UNREVIEWED","body":"Start a few vegetable seeds\n\nDRAFT FOR REVIEW - not approved for release.\n\nChoose a crop suited to the local season. Start a small batch in clean containers with drainage and seed-starting mix. Follow the packet for planting depth and timing. Label the crop and date; keep the mix evenly moist, not waterlogged, and give seedlings good light.\n\nBefore transplanting outdoors, gradually expose seedlings to outdoor conditions. Keep a small log of what germinated. A few useful plants and a record of what worked are better than sowing everything at once.\n\nSource: University of Minnesota Extension\nhttps://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/starting-seeds-indoors\n"},{"path":"knowledge/P1_sustainable_survival/gardening/ro/seed-starting.txt","title":"Pornește câteva răsaduri de legume","lang":"ro","priority":"P1","review":"UNREVIEWED","body":"Pornește câteva răsaduri de legume\n\nCIORNA PENTRU REVIZUIRE - neaprobata pentru distributie.\n\nAlege o cultură potrivită sezonului local. Începe cu puține semințe, în recipiente curate cu drenaj și substrat pentru răsaduri. Respectă adâncimea și perioada de semănat de pe plic. Notează cultura și data; ține substratul uniform umed, nu îmbibat, și oferă lumină răsadurilor.\n\nÎnainte de plantarea afară, obișnuiește răsadurile treptat cu condițiile exterioare. Notează ce a încolțit. Câteva plante utile și o evidență a reușitelor sunt mai bune decât semănatul întregului stoc odată.\n\nSursa: University of Minnesota Extension\nhttps://extension.umn.edu/garden-and-home/yard-and-garden/gardening-in-minnesota/starting-seeds-indoors\n"},{"path":"knowledge/P2_technological_reconstruction/measurement/en/track-a-water-supply.txt","title":"Measure a water supply without guessing","lang":"en","priority":"P2","review":"UNREVIEWED","body":"Measure a water supply without guessing\n\nDRAFT FOR REVIEW - not approved for release.\n\nTrack drinking water separately from water for cleaning. Label each container's capacity in litres and write the current amount. Record what you used today. Example: 12 L stored minus 3 L used leaves 9 L. Plan a refill early rather than assuming every container is full.\n\nA volume measurement says how much water you have, not whether it is safe. Keep a separate mark for source and safety status.\n\nSource: ARK original practice exercise\n"},{"path":"knowledge/P2_technological_reconstruction/measurement/ro/track-a-water-supply.txt","title":"Măsoară rezerva de apă fără să ghicești","lang":"ro","priority":"P2","review":"UNREVIEWED","body":"Măsoară rezerva de apă fără să ghicești\n\nCIORNA PENTRU REVIZUIRE - neaprobata pentru distributie.\n\nȚine separat evidența apei potabile și a apei pentru curățenie. Scrie pe fiecare recipient capacitatea în litri și notează cantitatea rămasă. Notează cât ai folosit azi. Exemplu: 12 L în rezervă minus 3 L folosiți înseamnă 9 L rămași. Planifică reaprovizionarea din timp.\n\nMăsurarea volumului arată câtă apă ai, nu dacă este sigură. Notează separat sursa și dacă apa este potabilă.\n\nSursa: ARK original practice exercise\n"},{"path":"knowledge/P3_education_and_science/literacy/en/read-and-teach-a-card.txt","title":"Read a card, then teach it back","lang":"en","priority":"P3","review":"UNREVIEWED","body":"Read a card, then teach it back\n\nDRAFT FOR REVIEW - not approved for release.\n\nRead the title and first action aloud. Ask the learner to point to what they need, explain the order in their own words, and say when to stop. If someone can't read the card, pair them with a reader and draw simple symbols for the steps.\n\nPractise on a safe example, such as finding a clean towel or locating a paper map. Don't rehearse a dangerous action with real hazards. If readers miss the same warning, rewrite the card before distributing it.\n\nSource: ARK original practice exercise\n"},{"path":"knowledge/P3_education_and_science/literacy/ro/read-and-teach-a-card.txt","title":"Citește fișa, apoi explic-o cu cuvintele tale","lang":"ro","priority":"P3","review":"UNREVIEWED","body":"Citește fișa, apoi explic-o cu cuvintele tale\n\nCIORNA PENTRU REVIZUIRE - neaprobata pentru distributie.\n\nCitește cu voce tare titlul și prima acțiune. Roagă persoana să arate de ce are nevoie, să explice ordinea cu propriile cuvinte și să spună când trebuie să se oprească. Dacă nu poate citi fișa, asociaz-o cu un cititor și desenează simboluri simple pentru pași.\n\nExersați ceva sigur, cum ar fi găsirea unui prosop curat sau a unei hărți pe hârtie. Nu exersați o acțiune periculoasă în condiții reale. Dacă mai mulți cititori ratează același avertisment, rescrie fișa înainte de distribuire.\n\nSursa: ARK original practice exercise\n"},{"path":"knowledge/P4_culture_and_society/community/en/household-meeting-plan.txt","title":"Make a household meeting and contact plan","lang":"en","priority":"P4","review":"UNREVIEWED","body":"Make a household meeting and contact plan\n\nDRAFT FOR REVIEW - not approved for release.\n\nChoose one meeting point close to home and another outside the neighborhood. Write down an out-of-area contact and copy the plan onto paper for each household member. Talk through who needs transport, a mobility aid, interpretation or help with pets.\n\nIf separated, send a short message with your location, whether you are safe and what you will do next. Practise the plan before relying on it. Do not head to a meeting spot if authorities say to shelter or the route is unsafe.\n\nSource: FEMA Ready.gov\nhttps://www.ready.gov/plan\nhttps://www.ready.gov/sites/default/files/2025-06/family-communication-plan_fillable-card.pdf\n"},{"path":"knowledge/P4_culture_and_society/community/ro/household-meeting-plan.txt","title":"Stabilește locurile de întâlnire și contactele familiei","lang":"ro","priority":"P4","review":"UNREVIEWED","body":"Stabilește locurile de întâlnire și contactele familiei\n\nCIORNA PENTRU REVIZUIRE - neaprobata pentru distributie.\n\nAlege un loc de întâlnire aproape de casă și altul în afara cartierului. Notează o persoană de contact din altă zonă și fă o copie pe hârtie pentru fiecare membru al familiei. Discutați cine are nevoie de transport, dispozitiv de mobilitate, interpretare ori ajutor cu animalele.\n\nDacă sunteți separați, trimite un mesaj scurt cu locul în care ești, dacă ești în siguranță și ce urmează să faci. Exersați planul din timp. Nu merge la locul de întâlnire dacă autoritățile cer adăpostire sau traseul este periculos.\n\nSursa: FEMA Ready.gov\nhttps://www.ready.gov/plan\nhttps://www.ready.gov/sites/default/files/2025-06/family-communication-plan_fillable-card.pdf\n"},{"path":"knowledge/P4_culture_and_society/community/en/neighbour-check-in.txt","title":"Organize a neighbor check-in","lang":"en","priority":"P4","review":"UNREVIEWED","body":"Organize a neighbor check-in\n\nDRAFT FOR REVIEW - not approved for release.\n\nWith consent, write a small contact list and agree on a check-in time and a backup person. Ask what help is wanted rather than assuming. At a check-in record only the essentials: safe, needs supplies, or needs professional help. An unanswered door is not proof of an emergency.\n\nDon't enter an unsafe building or share someone's health details with the group. For urgent danger, call emergency services. Leave a paper note with the agreed meeting point when that can be done safely.\n\nSource: ARK original practice exercise\n"},{"path":"knowledge/P4_culture_and_society/community/ro/neighbour-check-in.txt","title":"Organizează o verificare între vecini","lang":"ro","priority":"P4","review":"UNREVIEWED","body":"Organizează o verificare între vecini\n\nCIORNA PENTRU REVIZUIRE - neaprobata pentru distributie.\n\nCu acordul vecinilor, scrie o listă scurtă de contacte și stabiliți o oră pentru verificare și o persoană de rezervă. Întreabă ce ajutor dorește fiecare, nu presupune. Notează doar esențialul: este în siguranță, are nevoie de provizii sau are nevoie de ajutor specializat. Faptul că nu răspunde la ușă nu dovedește o urgență.\n\nNu intra într-o clădire nesigură și nu transmite grupului date medicale despre vecini. Dacă există pericol imediat, sună la urgențe. Lasă un bilet cu locul de întâlnire dacă poți face asta în siguranță.\n\nSursa: ARK original practice exercise\n"},{"path":"knowledge/P5_extended_reference/reference/en/verify-an-offline-copy.txt","title":"Copy and verify an offline archive","lang":"en","priority":"P5","review":"UNREVIEWED","body":"Copy and verify an offline archive\n\nDRAFT FOR REVIEW - not approved for release.\n\nCopy the whole ARK_DATA directory to a second drive. Open START_HERE.txt and a sample document directly on another computer. From the copied directory, run: sha256sum -c manifests/checksums.sha256. If any file fails or is missing, keep the known-good copy and repeat the transfer; don't overwrite your only working copy.\n\nA checksum can detect changed bytes, but a checksum file from an unknown source does not prove authenticity. Keep at least one separate, tested copy.\n\nSource: ARK storage and validation specifications\n"},{"path":"knowledge/P5_extended_reference/reference/ro/verify-an-offline-copy.txt","title":"Copiază și verifică o arhivă offline","lang":"ro","priority":"P5","review":"UNREVIEWED","body":"Copiază și verifică o arhivă offline\n\nCIORNA PENTRU REVIZUIRE - neaprobata pentru distributie.\n\nCopiază întregul director ARK_DATA pe un al doilea suport. Deschide START_HERE.txt și un document ales pe alt calculator. Din directorul copiat, rulează: sha256sum -c manifests/checksums.sha256. Dacă un fișier lipsește ori nu trece verificarea, păstrează copia bună și repetă transferul; nu îți suprascrie singura copie funcțională.\n\nO sumă de control poate detecta modificarea datelor, dar un fișier cu sume dintr-o sursă necunoscută nu dovedește autenticitatea. Păstrează cel puțin o copie separată și testată.\n\nSursa: ARK storage and validation specifications\n"}]</script>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const langPicker = byId("language");
+const field = byId("q");
+const docs = JSON.parse(byId("ark-data").textContent);
+const bits = text => text.normalize("NFD").toLowerCase().replace(/\p{M}/gu, "").match(/[\p{L}\p{N}]+/gu) || [];
+const labels = {
+  en:{heading:"Find help offline",intro:"Type what you need, then open a result to read it.",label:"What do you need?",placeholder:"e.g. pantry",hint:"Search works without internet or AI.",quick:"Common needs",start:"Start with these",empty:"Nothing found. Try fewer words or choose a common need above.",draft:"Draft",warning:"Technology preview: sample planning cards only. Emergency guidance is not included.",open:"Open the plain-text card",plain:"Open the plain-text index",count:n=>n===1?"1 result":n+" results"},
+  ro:{heading:"Găsește ajutor offline",intro:"Scrie ce cauți, apoi deschide un rezultat ca să citești fișa.",label:"De ce ai nevoie?",placeholder:"de ex. răsaduri",hint:"Poți căuta fără internet sau inteligență artificială.",quick:"Nevoi frecvente",start:"Începe cu aceste fișe",empty:"Niciun rezultat. Încearcă mai puține cuvinte sau alege o temă de mai sus.",draft:"Ciornă",warning:"Versiune demonstrativ\u0103: doar fi\u0219e de planificare. Nu include instruc\u021biuni pentru situa\u021bii de urgen\u021b\u0103.",open:"Deschide fișa în format text",plain:"Deschide indexul în format text",count:n=>n===1?"1 rezultat":n+" rezultate"}
+};
+const quick = [["pantry-and-meal-planning", "Pantry planning", "Planificarea meselor"], ["seed-starting", "Start seeds", "R\u0103saduri"], ["household-meeting-plan", "Household plan", "Planul familiei"], ["verify-an-offline-copy", "Keep a backup", "Copie de rezerv\u0103"]];
+for (const d of docs) {
+  d.titleWords = bits(d.title);
+  d.words = [...new Set(bits(d.title + "\n" + d.body))];
+}
+const slug = d => d.path.split("/").pop().replace(/\.txt$/, "");
+const href = d => d.path.split("/").map(encodeURIComponent).join("/");
+function card(d, t) {
+  const box = document.createElement("details");
+  box.dataset.path = d.path;
+  const title = document.createElement("summary");
+  title.textContent = d.title;
+  if (d.review === "UNREVIEWED") {
+    const badge = document.createElement("span");
+    badge.className = "badge";
+    badge.textContent = t.draft;
+    title.append(badge);
+  }
+  const body = document.createElement("div");
+  body.className = "card";
+  const text = document.createElement("p");
+  text.className = "body";
+  text.textContent = d.body;
+  const link = document.createElement("a");
+  link.href = href(d);
+  link.textContent = t.open;
+  body.append(text, link);
+  box.append(title, body);
+  return box;
+}
+function render(pinned) {
+  const language = langPicker.value;
+  const t = labels[language];
+  const list = docs.filter(d => d.lang === language);
+  const words = [...new Set(bits(field.value))];
+  const defaultCards = quick.map(([id]) => list.find(d => slug(d) === id)).filter(Boolean);
+  let rows;
+  if (pinned) rows = list.filter(d => slug(d) === pinned);
+  else if (!words.length && !field.value.trim()) rows = defaultCards;
+  else if (!words.length) rows = [];
+  else rows = list.map(d => {
+    let score = 0;
+    for (const word of words) {
+      if (d.titleWords.includes(word)) score += 12;
+      else if (d.words.includes(word)) score += 4;
+      else if (word.length >= 3 && d.titleWords.some(w => w.startsWith(word))) score += 6;
+      else if (word.length >= 3 && d.words.some(w => w.startsWith(word))) score += 1;
+      else return null;
+    }
+    return {d,score};
+  }).filter(Boolean).sort((a,b) => b.score-a.score || a.d.priority.localeCompare(b.d.priority) || a.d.title.localeCompare(b.d.title,language)).map(x=>x.d);
+  byId("status").textContent = !rows.length ? t.empty : (!pinned && !field.value.trim() ? t.start : t.count(rows.length));
+  const rendered = rows.map(d => card(d,t));
+  if (pinned && rendered.length) rendered[0].open = true;
+  byId("results").replaceChildren(...rendered);
+}
+function setLanguage() {
+  const language = langPicker.value;
+  const t = labels[language];
+  document.documentElement.lang = language;
+  document.title = "ARK | " + t.heading;
+  for (const id of ["heading","intro","label","hint","warning","plain"]) byId(id).textContent=t[id];
+  byId("plain").href = language === "ro" ? "START_HERE_RO.txt" : "START_HERE.txt";
+  field.placeholder=t.placeholder;
+  byId("quick").setAttribute("aria-label",t.quick);
+  byId("quick").replaceChildren(...quick.filter(([id])=>docs.some(d=>d.lang===language && slug(d)===id)).map(([id,en,ro]) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.textContent = language === "ro" ? ro : en;
+    btn.addEventListener("click", () => {field.value=""; render(id); byId("results").querySelector("summary")?.focus();});
+    return btn;
+  }));
+  render();
+}
+const params = new URLSearchParams(location.search);
+if (params.get("lang") === "ro") langPicker.value = "ro";
+field.value = (params.get("q") || "").slice(0,160);
+field.addEventListener("input",() => render());
+langPicker.addEventListener("change",setLanguage);
+setLanguage();
+const initialCard = params.get("open");
+if (initialCard && quick.some(([id])=>id===initialCard)) render(initialCard);
+byId("search-ui").hidden = false;
+</script>
+</body>
+</html>

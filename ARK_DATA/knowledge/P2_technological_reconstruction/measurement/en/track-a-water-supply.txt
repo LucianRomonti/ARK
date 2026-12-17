@@ -1,0 +1,9 @@
+Measure a water supply without guessing
+
+DRAFT FOR REVIEW - not approved for release.
+
+Track drinking water separately from water for cleaning. Label each container's capacity in litres and write the current amount. Record what you used today. Example: 12 L stored minus 3 L used leaves 9 L. Plan a refill early rather than assuming every container is full.
+
+A volume measurement says how much water you have, not whether it is safe. Keep a separate mark for source and safety status.
+
+Source: ARK original practice exercise

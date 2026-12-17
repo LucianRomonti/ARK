@@ -1,0 +1,9 @@
+Copiază și verifică o arhivă offline
+
+CIORNA PENTRU REVIZUIRE - neaprobata pentru distributie.
+
+Copiază întregul director ARK_DATA pe un al doilea suport. Deschide START_HERE.txt și un document ales pe alt calculator. Din directorul copiat, rulează: sha256sum -c manifests/checksums.sha256. Dacă un fișier lipsește ori nu trece verificarea, păstrează copia bună și repetă transferul; nu îți suprascrie singura copie funcțională.
+
+O sumă de control poate detecta modificarea datelor, dar un fișier cu sume dintr-o sursă necunoscută nu dovedește autenticitatea. Păstrează cel puțin o copie separată și testată.
+
+Sursa: ARK storage and validation specifications

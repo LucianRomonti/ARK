@@ -1,0 +1,1 @@
+{"browser_entrypoint": "START_HERE.html", "checksums": "manifests/checksums.sha256", "document_count": 14, "documents": "manifests/documents.jsonl", "entry_points": {"en": "START_HERE.txt", "ro": "START_HERE_RO.txt"}, "profile": "technology-preview", "release_status": "DRAFT", "schema_version": 1, "version": "0.1.0-preview"}

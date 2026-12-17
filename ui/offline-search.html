@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>ARK | Offline search</title>
+<style>
+:root{color-scheme:light;--ink:#172721;--muted:#41574c;--green:#17543e;--line:#c3d1c8;--paper:#f5f8f4;--white:#fff;--warn:#654100;--warnbg:#fff1cf}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:1rem/1.6 system-ui,sans-serif}
+main{width:min(100% - 2rem,48rem);margin:auto;padding:1.75rem 0 3rem}
+header{display:flex;align-items:center;justify-content:space-between;gap:1rem}header strong{color:var(--green);font-size:1.4rem;letter-spacing:.12em}
+h1{font-size:clamp(2rem,6vw,3rem);line-height:1.12;margin:1.6rem 0 .4rem}p{margin:.5rem 0 1rem}
+button,input,select{font:inherit}select,input{color:var(--ink);background:var(--white);border:1px solid #799286;border-radius:.45rem;padding:.58rem .7rem;min-height:44px}
+select{max-width:100%}input{width:100%;font-size:1.15rem}a{color:var(--green);text-underline-offset:.18em}
+label{font-weight:650}label[for=q]{display:block;margin-bottom:.3rem}
+.muted{color:var(--muted)}.warning{background:var(--warnbg);color:var(--warn);padding:.6rem .8rem;border-radius:.4rem;font-size:.95rem}
+#quick{display:flex;flex-wrap:wrap;gap:.45rem;margin:.75rem 0 1.15rem}button{background:var(--white);color:var(--green);border:1px solid var(--line);border-radius:.5rem;padding:.4rem .7rem;min-height:44px;cursor:pointer}
+button:hover,summary:hover{background:#e8f3ec}#status{margin-top:1.25rem;font-weight:650}
+details{border:1px solid var(--line);border-radius:.6rem;background:var(--white);margin:.55rem 0}
+summary{cursor:pointer;padding:.7rem .85rem;font-weight:650;min-height:48px;overflow-wrap:anywhere}
+.badge{font-size:.76rem;display:inline-block;margin-left:.55rem;padding:.05rem .45rem;border-radius:.35rem;background:var(--warnbg);color:var(--warn)}
+.card{padding:0 .9rem .9rem;border-top:1px solid var(--line)}.body{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65}
+footer{margin-top:1.5rem;padding-top:1rem;border-top:1px solid var(--line)}:focus-visible{outline:3px solid #176a48;outline-offset:3px}
+</style>
+</head>
+<body>
+<main>
+<header><strong>ARK</strong><div><label for="language">Language / Limbă</label> <select id="language"><option value="en">English</option><option value="ro">Română</option></select></div></header>
+<h1 id="heading">Find help offline</h1>
+<p id="intro" class="muted">Type what you need, then open a result to read it.</p>
+<noscript><p>Search needs browser JavaScript. You can still read the <a href="START_HERE.txt">English plain-text index</a> or <a href="START_HERE_RO.txt">indexul în română</a>.</p></noscript>
+<section id="search-ui" hidden aria-labelledby="heading">
+<label id="label" for="q">What do you need?</label>
+<input id="q" type="search" maxlength="160" autocomplete="off" placeholder="e.g. pantry" aria-describedby="hint">
+<p id="hint" class="muted">Search works without internet or AI.</p>
+<div id="quick" aria-label="Common needs"></div>
+<p id="warning" class="warning">Technology preview: sample planning cards only. Emergency guidance is not included.</p>
+<p id="status" role="status" aria-live="polite"></p>
+<div id="results"></div>
+</section>
+<footer><a id="plain" href="START_HERE.txt">Open the plain-text index</a></footer>
+</main>
+<script id="ark-data" type="application/json">__ARK_DATA__</script>
+<script>
+"use strict";
+const byId = id => document.getElementById(id);
+const langPicker = byId("language");
+const field = byId("q");
+const docs = JSON.parse(byId("ark-data").textContent);
+const bits = text => text.normalize("NFD").toLowerCase().replace(/\p{M}/gu, "").match(/[\p{L}\p{N}]+/gu) || [];
+const labels = {
+  en:{heading:"Find help offline",intro:"Type what you need, then open a result to read it.",label:"What do you need?",placeholder:"e.g. pantry",hint:"Search works without internet or AI.",quick:"Common needs",start:"Start with these",empty:"Nothing found. Try fewer words or choose a common need above.",draft:"Draft",warning:"Technology preview: sample planning cards only. Emergency guidance is not included.",open:"Open the plain-text card",plain:"Open the plain-text index",count:n=>n===1?"1 result":n+" results"},
+  ro:{heading:"Găsește ajutor offline",intro:"Scrie ce cauți, apoi deschide un rezultat ca să citești fișa.",label:"De ce ai nevoie?",placeholder:"de ex. răsaduri",hint:"Poți căuta fără internet sau inteligență artificială.",quick:"Nevoi frecvente",start:"Începe cu aceste fișe",empty:"Niciun rezultat. Încearcă mai puține cuvinte sau alege o temă de mai sus.",draft:"Ciornă",warning:"Versiune demonstrativ\u0103: doar fi\u0219e de planificare. Nu include instruc\u021biuni pentru situa\u021bii de urgen\u021b\u0103.",open:"Deschide fișa în format text",plain:"Deschide indexul în format text",count:n=>n===1?"1 rezultat":n+" rezultate"}
+};
+const quick = [["pantry-and-meal-planning", "Pantry planning", "Planificarea meselor"], ["seed-starting", "Start seeds", "R\u0103saduri"], ["household-meeting-plan", "Household plan", "Planul familiei"], ["verify-an-offline-copy", "Keep a backup", "Copie de rezerv\u0103"]];
+for (const d of docs) {
+  d.titleWords = bits(d.title);
+  d.words = [...new Set(bits(d.title + "\n" + d.body))];
+}
+const slug = d => d.path.split("/").pop().replace(/\.txt$/, "");
+const href = d => d.path.split("/").map(encodeURIComponent).join("/");
+function card(d, t) {
+  const box = document.createElement("details");
+  box.dataset.path = d.path;
+  const title = document.createElement("summary");
+  title.textContent = d.title;
+  if (d.review === "UNREVIEWED") {
+    const badge = document.createElement("span");
+    badge.className = "badge";
+    badge.textContent = t.draft;
+    title.append(badge);
+  }
+  const body = document.createElement("div");
+  body.className = "card";
+  const text = document.createElement("p");
+  text.className = "body";
+  text.textContent = d.body;
+  const link = document.createElement("a");
+  link.href = href(d);
+  link.textContent = t.open;
+  body.append(text, link);
+  box.append(title, body);
+  return box;
+}
+function render(pinned) {
+  const language = langPicker.value;
+  const t = labels[language];
+  const list = docs.filter(d => d.lang === language);
+  const words = [...new Set(bits(field.value))];
+  const defaultCards = quick.map(([id]) => list.find(d => slug(d) === id)).filter(Boolean);
+  let rows;
+  if (pinned) rows = list.filter(d => slug(d) === pinned);
+  else if (!words.length && !field.value.trim()) rows = defaultCards;
+  else if (!words.length) rows = [];
+  else rows = list.map(d => {
+    let score = 0;
+    for (const word of words) {
+      if (d.titleWords.includes(word)) score += 12;
+      else if (d.words.includes(word)) score += 4;
+      else if (word.length >= 3 && d.titleWords.some(w => w.startsWith(word))) score += 6;
+      else if (word.length >= 3 && d.words.some(w => w.startsWith(word))) score += 1;
+      else return null;
+    }
+    return {d,score};
+  }).filter(Boolean).sort((a,b) => b.score-a.score || a.d.priority.localeCompare(b.d.priority) || a.d.title.localeCompare(b.d.title,language)).map(x=>x.d);
+  byId("status").textContent = !rows.length ? t.empty : (!pinned && !field.value.trim() ? t.start : t.count(rows.length));
+  const rendered = rows.map(d => card(d,t));
+  if (pinned && rendered.length) rendered[0].open = true;
+  byId("results").replaceChildren(...rendered);
+}
+function setLanguage() {
+  const language = langPicker.value;
+  const t = labels[language];
+  document.documentElement.lang = language;
+  document.title = "ARK | " + t.heading;
+  for (const id of ["heading","intro","label","hint","warning","plain"]) byId(id).textContent=t[id];
+  byId("plain").href = language === "ro" ? "START_HERE_RO.txt" : "START_HERE.txt";
+  field.placeholder=t.placeholder;
+  byId("quick").setAttribute("aria-label",t.quick);
+  byId("quick").replaceChildren(...quick.filter(([id])=>docs.some(d=>d.lang===language && slug(d)===id)).map(([id,en,ro]) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.textContent = language === "ro" ? ro : en;
+    btn.addEventListener("click", () => {field.value=""; render(id); byId("results").querySelector("summary")?.focus();});
+    return btn;
+  }));
+  render();
+}
+const params = new URLSearchParams(location.search);
+if (params.get("lang") === "ro") langPicker.value = "ro";
+field.value = (params.get("q") || "").slice(0,160);
+field.addEventListener("input",() => render());
+langPicker.addEventListener("change",setLanguage);
+setLanguage();
+const initialCard = params.get("open");
+if (initialCard && quick.some(([id])=>id===initialCard)) render(initialCard);
+byId("search-ui").hidden = false;
+</script>
+</body>
+</html>

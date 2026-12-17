@@ -1,0 +1,16 @@
+Versiune demonstrativă. Nu include instrucțiuni pentru situații de urgență.
+
+Planifică mesele dintr-o cămară mică
+  knowledge/P1_sustainable_survival/food/ro/pantry-and-meal-planning.txt
+Pornește câteva răsaduri de legume
+  knowledge/P1_sustainable_survival/gardening/ro/seed-starting.txt
+Măsoară rezerva de apă fără să ghicești
+  knowledge/P2_technological_reconstruction/measurement/ro/track-a-water-supply.txt
+Citește fișa, apoi explic-o cu cuvintele tale
+  knowledge/P3_education_and_science/literacy/ro/read-and-teach-a-card.txt
+Stabilește locurile de întâlnire și contactele familiei
+  knowledge/P4_culture_and_society/community/ro/household-meeting-plan.txt
+Organizează o verificare între vecini
+  knowledge/P4_culture_and_society/community/ro/neighbour-check-in.txt
+Copiază și verifică o arhivă offline
+  knowledge/P5_extended_reference/reference/ro/verify-an-offline-copy.txt

@@ -1,0 +1,16 @@
+Technology preview. Emergency guidance is not included.
+
+Plan meals from a small pantry
+  knowledge/P1_sustainable_survival/food/en/pantry-and-meal-planning.txt
+Start a few vegetable seeds
+  knowledge/P1_sustainable_survival/gardening/en/seed-starting.txt
+Measure a water supply without guessing
+  knowledge/P2_technological_reconstruction/measurement/en/track-a-water-supply.txt
+Read a card, then teach it back
+  knowledge/P3_education_and_science/literacy/en/read-and-teach-a-card.txt
+Make a household meeting and contact plan
+  knowledge/P4_culture_and_society/community/en/household-meeting-plan.txt
+Organize a neighbor check-in
+  knowledge/P4_culture_and_society/community/en/neighbour-check-in.txt
+Copy and verify an offline archive
+  knowledge/P5_extended_reference/reference/en/verify-an-offline-copy.txt
