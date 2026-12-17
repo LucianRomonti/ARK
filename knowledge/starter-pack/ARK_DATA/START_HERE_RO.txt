@@ -1,5 +1,7 @@
 ARK — nevoi de bază
 
+Pentru căutare fără internet, deschide START_HERE.html în browser.
+
 Colecție în lucru. Fișele de siguranță și traducerile trebuie revizuite de persoane calificate înainte de distribuire. Într-o urgență, urmează indicațiile locale actuale.
 
 Dacă trebuie să acționezi acum, începe la P0 cu apa potabilă, spălarea mâinilor, alimentele alterate, adăpostul sau apelul de urgență.
@@ -31,6 +33,16 @@ P0 - Supraviețuire imediată
     knowledge/P0_immediate_survival/radiation/ro/radiation-shelter.txt
   Cum suni la 112 și dai informațiile utile
     knowledge/P0_immediate_survival/communications/ro/emergency-call.txt
+  Deshidratare: semne timpurii și rehidratare
+    knowledge/P0_immediate_survival/first_aid/ro/dehydration.txt
+  Diaree și vărsături: lichide și igienă
+    knowledge/P0_immediate_survival/first_aid/ro/diarrhea-and-vomiting.txt
+  Căldură periculoasă: epuizare termică sau insolație?
+    knowledge/P0_immediate_survival/hazards/ro/heat-exhaustion-and-heat-stroke.txt
+  Incendiu în locuință: ieși în siguranță și evită fumul
+    knowledge/P0_immediate_survival/hazards/ro/house-fire-escape.txt
+  Viitură și inundație: mergi spre un loc mai înalt
+    knowledge/P0_immediate_survival/hazards/ro/flash-flood.txt
 
 P1 - Supraviețuire pe termen lung
   Bucătărie sigură cu un tocător și un cuțit

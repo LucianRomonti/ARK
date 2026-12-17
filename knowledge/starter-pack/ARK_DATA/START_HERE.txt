@@ -1,5 +1,7 @@
 ARK Basic Needs Starter
 
+For point-and-click offline search, open START_HERE.html in your browser.
+
 Draft reading set. Safety-critical summaries and translations need qualified human review before release. During an emergency, follow current local instructions.
 
 If you need to act now, start with safe drinking water, handwashing, spoiled food, shelter, or the emergency call card under P0.
@@ -31,6 +33,16 @@ P0 - Immediate survival
     knowledge/P0_immediate_survival/radiation/en/radiation-shelter.txt
   Make an emergency call that gets help
     knowledge/P0_immediate_survival/communications/en/emergency-call.txt
+  Dehydration: notice it early and replace fluids
+    knowledge/P0_immediate_survival/first_aid/en/dehydration.txt
+  Diarrhea (diarrhoea) and vomiting: fluids and hygiene
+    knowledge/P0_immediate_survival/first_aid/en/diarrhea-and-vomiting.txt
+  Dangerous heat: heat exhaustion or heat stroke?
+    knowledge/P0_immediate_survival/hazards/en/heat-exhaustion-and-heat-stroke.txt
+  House fire: escape smoke and get outside
+    knowledge/P0_immediate_survival/hazards/en/house-fire-escape.txt
+  Flash flood: move to higher ground
+    knowledge/P0_immediate_survival/hazards/en/flash-flood.txt
 
 P1 - Sustainable survival
   A safe kitchen with one board and one knife

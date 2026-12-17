@@ -1,8 +1,8 @@
-ARK version: 0.1.0-basic-needs-draft
+ARK version: 0.1.0-basic-needs-draft-3
 Build date: 2026-12-17
 Profile: basic-needs starter
 Target architecture: independent
 Metadata schema: 1
-Knowledge inventory revision: basic-needs-draft-1
+Knowledge inventory revision: basic-needs-draft-3
 Design baseline commit: 816aacb
 Integrity manifest: manifests/checksums.sha256
