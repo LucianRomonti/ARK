@@ -1,0 +1,1 @@
+{"checksums": "manifests/checksums.sha256", "documents": "manifests/documents.jsonl", "entry_points": {"en": "START_HERE.txt", "ro": "START_HERE_RO.txt"}, "fixture": true, "profile": "v1-core-archive-fixture", "schema_version": 1, "version": "0.1.0-fixture"}

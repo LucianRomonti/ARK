@@ -1,0 +1,7 @@
+Metric length — synthetic ARK fixture
+
+This sample was written for the offline acceptance test. It is not a
+curated or safety-critical reference.
+
+1 metre = 100 centimetres = 1,000 millimetres.
+Example: 25 centimetres = 250 millimetres.

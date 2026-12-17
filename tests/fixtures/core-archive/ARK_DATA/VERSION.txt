@@ -1,0 +1,8 @@
+ARK version: 0.1.0-fixture
+Build date: 2026-12-17
+Profile: V1 core archive test fixture
+Target architecture: independent
+Metadata schema: 1
+Knowledge inventory revision: fixture-1
+Design baseline commit: e524cdc
+Integrity manifest: manifests/checksums.sha256

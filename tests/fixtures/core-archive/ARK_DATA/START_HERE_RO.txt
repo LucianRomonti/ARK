@@ -1,0 +1,12 @@
+ARK Core Archive — exemplu pentru testarea offline
+
+Acest exemplu verifică dacă poți deschide un document fără internet,
+fără o aplicație ARK și fără AI. Nu este o versiune pentru distribuție.
+
+1. Deschide knowledge/P3_education_and_science/measurement/en/metric-length.txt
+   în managerul de fișiere sau într-un editor de text. Exemplul este în engleză.
+2. Sursa și licența sunt în manifests/documents.jsonl.
+3. Din acest director, rulează: sha256sum -c manifests/checksums.sha256
+
+Pentru a face o copie, copiază întregul director și verifică noua copie.
+Versiunea exemplului este în VERSION.txt. Engleză: START_HERE.txt.

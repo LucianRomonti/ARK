@@ -1,0 +1,12 @@
+ARK Core Archive — offline test fixture
+
+This small copy tests whether a reader can open a document without
+internet access, an ARK application, or AI. It is not a release.
+
+1. Open knowledge/P3_education_and_science/measurement/en/metric-length.txt
+   in a file manager or text editor.
+2. See manifests/documents.jsonl for its source and license information.
+3. From this folder, run: sha256sum -c manifests/checksums.sha256
+
+To make a copy, copy this whole folder, then verify the copy the same way.
+See VERSION.txt for the fixture version. Romanian: START_HERE_RO.txt.
