@@ -2,6 +2,16 @@
 
 **Preserve knowledge. Reduce dependencies. Enable survival. Support reconstruction.**
 
+## Try ARK offline
+
+**[Download the ARK preview (ZIP)](https://github.com/LucianRomonti/ARK/archive/refs/heads/download-preview.zip)**
+
+1. Extract the ZIP and open the extracted folder.
+2. Double-click OPEN ARK.html. Pick English or Romanian and search. Nothing to install; it works offline after downloading.
+3. For USB use, copy the extracted folder onto a stick.
+
+This technology preview includes seven sample topics. It is not an emergency reference and does not include safety-critical cards that still need review.
+
 ## Mission
 
 ARK is an open-source project dedicated to preserving essential human knowledge in a self-contained, portable and accessible format.
