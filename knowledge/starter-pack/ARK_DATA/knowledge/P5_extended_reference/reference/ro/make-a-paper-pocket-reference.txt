@@ -1,0 +1,9 @@
+Fă un ghid de buzunar care merge fără curent
+
+CIORNA PENTRU REVIZUIRE - neaprobata pentru distributie.
+
+Tipărește o foaie cu numerele locale de urgență, locul de întâlnire principal și de rezervă și titlurile fișelor despre apă, igienă și alimente. Notează data și sursa fiecărei instrucțiuni de siguranță. Păstrează o copie într-o husă uscată și scrie prima acțiune suficient de mare ca s-o citești în grabă.
+
+Roagă pe cineva care nu cunoaște foaia să găsească un număr sau o instrucțiune fără ajutor. Dacă nu reușește repede, scurtează și reorganizează foaia. Nu pune parole, numere de identificare sau date medicale private pe copia comună.
+
+Sursa: ARK original practice exercise

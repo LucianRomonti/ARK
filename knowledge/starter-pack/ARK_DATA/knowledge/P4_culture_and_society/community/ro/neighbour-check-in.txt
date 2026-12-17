@@ -1,0 +1,9 @@
+Organizează o verificare între vecini
+
+CIORNA PENTRU REVIZUIRE - neaprobata pentru distributie.
+
+Cu acordul vecinilor, scrie o listă scurtă de contacte și stabiliți o oră pentru verificare și o persoană de rezervă. Întreabă ce ajutor dorește fiecare, nu presupune. Notează doar esențialul: este în siguranță, are nevoie de provizii sau are nevoie de ajutor specializat. Faptul că nu răspunde la ușă nu dovedește o urgență.
+
+Nu intra într-o clădire nesigură și nu transmite grupului date medicale despre vecini. Dacă există pericol imediat, sună la urgențe. Lasă un bilet cu locul de întâlnire dacă poți face asta în siguranță.
+
+Sursa: ARK original practice exercise

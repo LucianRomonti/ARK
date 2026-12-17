@@ -1,0 +1,73 @@
+ARK — nevoi de bază
+
+Colecție în lucru. Fișele de siguranță și traducerile trebuie revizuite de persoane calificate înainte de distribuire. Într-o urgență, urmează indicațiile locale actuale.
+
+Dacă trebuie să acționezi acum, începe la P0 cu apa potabilă, spălarea mâinilor, alimentele alterate, adăpostul sau apelul de urgență.
+
+Poți deschide fiecare fișă într-un editor de text. Folosește căile de mai jos. Nu ai nevoie de aplicația ARK, internet sau AI.
+
+Engleză: START_HERE.txt
+
+Din acest director, verifică fișierele cu: sha256sum -c manifests/checksums.sha256
+
+P0 - Supraviețuire imediată
+  Apă potabilă: când ajută distilarea
+    knowledge/P0_immediate_survival/water/ro/water-distillation.txt
+  Spală-te pe mâini
+    knowledge/P0_immediate_survival/hygiene/ro/handwashing.txt
+  Spală-te pe corp când apa este puțină
+    knowledge/P0_immediate_survival/hygiene/ro/body-washing.txt
+  Apă potabilă când apa de la robinet nu este sigură
+    knowledge/P0_immediate_survival/water/ro/safe-drinking-water.txt
+  Alimente învechite, alterate și frigider fără curent
+    knowledge/P0_immediate_survival/food/ro/stale-and-spoiled-food.txt
+  Prim ajutor: hemoragie externă severă
+    knowledge/P0_immediate_survival/first_aid/ro/severe-bleeding.txt
+  Adăpost de frig: scapă de hainele ude
+    knowledge/P0_immediate_survival/shelter/ro/cold-and-wet.txt
+  Monoxid de carbon în timpul unei pene de curent
+    knowledge/P0_immediate_survival/hazards/ro/carbon-monoxide.txt
+  Alertă radiologică: unde te adăpostești
+    knowledge/P0_immediate_survival/radiation/ro/radiation-shelter.txt
+  Cum suni la 112 și dai informațiile utile
+    knowledge/P0_immediate_survival/communications/ro/emergency-call.txt
+
+P1 - Supraviețuire pe termen lung
+  Bucătărie sigură cu un tocător și un cuțit
+    knowledge/P1_sustainable_survival/food/ro/safe-kitchen.txt
+  Păstrează apa potabilă fără s-o contaminezi din nou
+    knowledge/P1_sustainable_survival/water/ro/store-safe-water.txt
+  Curăță suprafețele fără să amesteci produsele
+    knowledge/P1_sustainable_survival/sanitation/ro/clean-surfaces.txt
+  Ține deșeurile de toaletă departe de mâncare și apă
+    knowledge/P1_sustainable_survival/sanitation/ro/toilet-and-waste.txt
+  Planifică mesele dintr-o cămară mică
+    knowledge/P1_sustainable_survival/food/ro/pantry-and-meal-planning.txt
+  Pornește câteva răsaduri de legume
+    knowledge/P1_sustainable_survival/gardening/ro/seed-starting.txt
+
+P2 - Refacerea tehnologiei utile
+  Fă o reparație mică cu unelte de mână
+    knowledge/P2_technological_reconstruction/repair/ro/hand-tool-basics.txt
+  Păstrează lumina și informațiile când cade curentul
+    knowledge/P2_technological_reconstruction/energy/ro/battery-light-and-radio.txt
+  Măsoară rezerva de apă fără să ghicești
+    knowledge/P2_technological_reconstruction/measurement/ro/track-a-water-supply.txt
+
+P3 - Educație și știință
+  Bacterii și virusuri: de ce funcționează igiena
+    knowledge/P3_education_and_science/biology/ro/bacteria-and-viruses.txt
+  Citește fișa, apoi explic-o cu cuvintele tale
+    knowledge/P3_education_and_science/literacy/ro/read-and-teach-a-card.txt
+
+P4 - Comunitate și societate
+  Stabilește locurile de întâlnire și contactele familiei
+    knowledge/P4_culture_and_society/community/ro/household-meeting-plan.txt
+  Organizează o verificare între vecini
+    knowledge/P4_culture_and_society/community/ro/neighbour-check-in.txt
+
+P5 - Referințe suplimentare
+  Fă un ghid de buzunar care merge fără curent
+    knowledge/P5_extended_reference/reference/ro/make-a-paper-pocket-reference.txt
+  Copiază și verifică o arhivă offline
+    knowledge/P5_extended_reference/reference/ro/verify-an-offline-copy.txt

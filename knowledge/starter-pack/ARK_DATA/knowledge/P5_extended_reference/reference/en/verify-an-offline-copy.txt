@@ -1,0 +1,9 @@
+Copy and verify an offline archive
+
+DRAFT FOR REVIEW - not approved for release.
+
+Copy the whole ARK_DATA directory to a second drive. Open START_HERE.txt and a sample document directly on another computer. From the copied directory, run: sha256sum -c manifests/checksums.sha256. If any file fails or is missing, keep the known-good copy and repeat the transfer; don't overwrite your only working copy.
+
+A checksum can detect changed bytes, but a checksum file from an unknown source does not prove authenticity. Keep at least one separate, tested copy.
+
+Source: ARK storage and validation specifications

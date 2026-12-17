@@ -1,0 +1,73 @@
+ARK Basic Needs Starter
+
+Draft reading set. Safety-critical summaries and translations need qualified human review before release. During an emergency, follow current local instructions.
+
+If you need to act now, start with safe drinking water, handwashing, spoiled food, shelter, or the emergency call card under P0.
+
+You can open every card in a text editor. Use the paths below. No ARK software, internet, or AI is needed to read the files.
+
+Romanian: START_HERE_RO.txt
+
+From this directory, verify the files with: sha256sum -c manifests/checksums.sha256
+
+P0 - Immediate survival
+  Drinking water: when distillation helps
+    knowledge/P0_immediate_survival/water/en/water-distillation.txt
+  Wash your hands
+    knowledge/P0_immediate_survival/hygiene/en/handwashing.txt
+  Wash your body when water is limited
+    knowledge/P0_immediate_survival/hygiene/en/body-washing.txt
+  Safe drinking water when the tap is unsafe
+    knowledge/P0_immediate_survival/water/en/safe-drinking-water.txt
+  Stale and spoiled food: what to keep after a power cut
+    knowledge/P0_immediate_survival/food/en/stale-and-spoiled-food.txt
+  First aid: severe external bleeding
+    knowledge/P0_immediate_survival/first_aid/en/severe-bleeding.txt
+  Get out of the cold and stay dry
+    knowledge/P0_immediate_survival/shelter/en/cold-and-wet.txt
+  Carbon monoxide during a power cut
+    knowledge/P0_immediate_survival/hazards/en/carbon-monoxide.txt
+  Radiation alert: where to shelter
+    knowledge/P0_immediate_survival/radiation/en/radiation-shelter.txt
+  Make an emergency call that gets help
+    knowledge/P0_immediate_survival/communications/en/emergency-call.txt
+
+P1 - Sustainable survival
+  A safe kitchen with one board and one knife
+    knowledge/P1_sustainable_survival/food/en/safe-kitchen.txt
+  Store drinking water without recontaminating it
+    knowledge/P1_sustainable_survival/water/en/store-safe-water.txt
+  Clean surfaces without mixing cleaners
+    knowledge/P1_sustainable_survival/sanitation/en/clean-surfaces.txt
+  Separate toilet waste from food and water
+    knowledge/P1_sustainable_survival/sanitation/en/toilet-and-waste.txt
+  Plan meals from a small pantry
+    knowledge/P1_sustainable_survival/food/en/pantry-and-meal-planning.txt
+  Start a few vegetable seeds
+    knowledge/P1_sustainable_survival/gardening/en/seed-starting.txt
+
+P2 - Rebuilding useful technology
+  Make a small repair with hand tools
+    knowledge/P2_technological_reconstruction/repair/en/hand-tool-basics.txt
+  Keep light and information when power fails
+    knowledge/P2_technological_reconstruction/energy/en/battery-light-and-radio.txt
+  Measure a water supply without guessing
+    knowledge/P2_technological_reconstruction/measurement/en/track-a-water-supply.txt
+
+P3 - Education and science
+  Bacteria and viruses: why hygiene works
+    knowledge/P3_education_and_science/biology/en/bacteria-and-viruses.txt
+  Read a card, then teach it back
+    knowledge/P3_education_and_science/literacy/en/read-and-teach-a-card.txt
+
+P4 - Community and society
+  Make a household meeting and contact plan
+    knowledge/P4_culture_and_society/community/en/household-meeting-plan.txt
+  Organize a neighbor check-in
+    knowledge/P4_culture_and_society/community/en/neighbour-check-in.txt
+
+P5 - Extended reference
+  Make a pocket reference that works without power
+    knowledge/P5_extended_reference/reference/en/make-a-paper-pocket-reference.txt
+  Copy and verify an offline archive
+    knowledge/P5_extended_reference/reference/en/verify-an-offline-copy.txt
