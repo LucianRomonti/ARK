@@ -43,6 +43,10 @@ P0 - Supraviețuire imediată
     knowledge/P0_immediate_survival/hazards/ro/house-fire-escape.txt
   Viitură și inundație: mergi spre un loc mai înalt
     knowledge/P0_immediate_survival/hazards/ro/flash-flood.txt
+  Adult care nu răspunde: resuscitare și defibrilator (AED)
+    knowledge/P0_immediate_survival/first_aid/ro/adult-cpr-aed.txt
+  Adult care se îneacă cu mâncare: când tusea nu mai ajută
+    knowledge/P0_immediate_survival/first_aid/ro/adult-choking.txt
 
 P1 - Supraviețuire pe termen lung
   Bucătărie sigură cu un tocător și un cuțit

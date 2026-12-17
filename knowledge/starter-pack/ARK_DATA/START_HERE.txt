@@ -43,6 +43,10 @@ P0 - Immediate survival
     knowledge/P0_immediate_survival/hazards/en/house-fire-escape.txt
   Flash flood: move to higher ground
     knowledge/P0_immediate_survival/hazards/en/flash-flood.txt
+  Adult collapse: CPR and an AED
+    knowledge/P0_immediate_survival/first_aid/en/adult-cpr-aed.txt
+  Adult choking: when coughing no longer works
+    knowledge/P0_immediate_survival/first_aid/en/adult-choking.txt
 
 P1 - Sustainable survival
   A safe kitchen with one board and one knife
